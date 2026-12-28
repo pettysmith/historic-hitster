@@ -36,8 +36,8 @@ button:disabled{opacity:.4;cursor:default}
 .menue{list-style:none;padding:0;border:2px solid var(--tinte);border-radius:var(--r);background:var(--gelb);overflow:hidden}.menue li{max-width:none}.menue li+li{border-top:2px solid var(--tinte)}
 .menue button{border:0;border-radius:0;display:flex;align-items:center;gap:12px}.menue button:focus-visible{outline-offset:-5px}.menue svg{width:20px;height:20px;flex:none;fill:currentColor}.menue span{flex:1;min-width:0}.menue .vor{width:14px;height:14px}
 .strahl .unten button:not(.voll){background:var(--gelb)}
-/* Name in einer Zeile: Bei Schriftgröße 1 ist er 9,28 breit, der Rand beträgt zweimal 24px */
-h1.name{font-size:min(calc((100vw - 48px)/9.4),40px);white-space:nowrap;margin-left:-2px}
+/* Icon und Name in einer zentrierten Zeile: Bei Schriftgröße 1 sind sie 10,6 breit, der Rand beträgt zweimal 24px */
+h1.name{display:flex;justify-content:center;align-items:center;gap:.2em;margin:0;font-size:min(calc((100vw - 48px)/10.6),36px);line-height:1.12;white-space:nowrap}h1.name i{flex:none;width:1.12em;height:1.12em;background:url(marke.png) 0/100%}
 .hinweiszeile{font-size:12px;line-height:16px;white-space:nowrap;opacity:.65}@media(max-width:359px){.hinweiszeile{font-size:11px}}
 /* Einführung */
 .schau{height:240px;flex:none;display:grid;place-items:center;border:2px solid var(--tinte);border-radius:var(--r);background:var(--strahlen);overflow:hidden}.schau>svg{width:264px;height:176px}
