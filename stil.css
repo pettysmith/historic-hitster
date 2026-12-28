@@ -38,7 +38,7 @@ button:disabled{opacity:.4;cursor:default}
 .strahl .unten button:not(.voll){background:var(--gelb)}
 /* Icon und Name in einer zentrierten Zeile: Bei Schriftgröße 1 sind sie 10,6 breit, der Rand beträgt zweimal 24px */
 h1.name{display:flex;justify-content:center;align-items:center;gap:.2em;margin:0;font-size:min(calc((100vw - 48px)/10.6),36px);line-height:1.12;white-space:nowrap}h1.name i{flex:none;width:1.12em;height:1.12em;background:url(marke.png) 0/100%}
-.hinweiszeile{font-size:12px;line-height:16px;white-space:nowrap;opacity:.65}@media(max-width:359px){.hinweiszeile{font-size:11px}}
+.hinweiszeile{max-width:none;text-align:center;font-size:12px;line-height:16px;white-space:nowrap;opacity:.65}@media(max-width:359px){.hinweiszeile{font-size:11px}}
 /* Einführung */
 .schau{height:240px;flex:none;display:grid;place-items:center;border:2px solid var(--tinte);border-radius:var(--r);background:var(--strahlen);overflow:hidden}.schau>svg{width:264px;height:176px}
 .muster{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,min(88px,26vw));gap:12px}.muster li{position:relative;container-type:inline-size;aspect-ratio:63/88;overflow:hidden;border-radius:var(--r);box-shadow:0 0 0 2px var(--tinte)}
