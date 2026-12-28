@@ -26,10 +26,12 @@ const karten=n=>`${n} ${n===1?'Karte':'Karten'}`;
    endlos: kein Ziel von 10 Karten, grenze: Höchstzahl der Fehler je Person (0 = keine), fehler: [Zahl je Person], hand: über „Spiel beenden“ beendet, k bleibt für die Fortsetzung,
    chips: [Zahl je Person] oder null ohne Chips}
    wahl: letzte Einstellungen; umdrehen gilt getrennt für das Spiel mit Pappkarten (pappe) und ohne (ohne). */
-const ALLE={de:false,ohne:[],bt:true,hist:false,gruppe:''};
-let S=null,wahl={zahl:2,namen:[],filter:ALLE,genau:'Jahr',endlos:false,grenze:0,chips:false,umdrehen:{pappe:true,ohne:false}};
+const ALLE={de:false,ohne:[],bt:true,hist:true,gruppe:''};
+let S=null,wahl={zahl:2,namen:[],filter:ALLE,stufe:1,genau:'Jahr',endlos:false,grenze:0,chips:false,umdrehen:{pappe:true,ohne:false}};
 function sichern(){try{localStorage.setItem(ABLAGE,JSON.stringify({S,wahl}))}catch(e){}}
 function holen(){try{const d=JSON.parse(localStorage.getItem(ABLAGE));if(!d)return;if(d.wahl)wahl={...wahl,...d.wahl,filter:{...ALLE,...d.wahl.filter},umdrehen:{...wahl.umdrehen,...d.wahl.umdrehen}};
+/* Seit der Umstellung auf „Standard“ als Voreinstellung: ältere gespeicherte Einstellungen beginnen einmal damit. */
+if(d.wahl&&!d.wahl.stufe)wahl.filter.hist=true;
 if(d.S&&d.S.reihen.flat().every(i=>nach[i])){S={endlos:false,grenze:0,fehler:d.S.namen.map(()=>0),hand:false,chips:null,...d.S};S.stapel=S.stapel.filter(i=>nach[i]);if(!nach[S.k])S.k=null}}catch(e){}}
 
 /* Lage des Telefons: 1 = Bildschirm oben, -1 = Bildschirm unten. unten wechselt erst unter -0,85 und über -0,5, damit die Lage nicht flattert.
@@ -135,9 +137,11 @@ function mischen(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const WAHLEN=[['Sprache',[['Alle Sprachen',{de:false}],['Nur deutschsprachig',{de:true}]]],
 ['Zeiträume',STAPEL.zeiten.map(z=>[z.name,z.name])],
 ['Bundestagsreden',[['Mit Bundestagsreden',{bt:true}],['Ohne Bundestagsreden',{bt:false}]]],
-['Bedeutung',[['Alle Reden',{hist:false}],['Nur historische Reden',{hist:true}]]],
+['Bedeutung',[['Standard',{hist:true}],['Experten',{hist:false}]]],
 ['Gruppe',[['Alle Personen',{gruppe:''}],['Nur radikale Kräfte',{gruppe:'radikal'}],['Nur Nationalsozialisten',{gruppe:'ns'}]]]];
-function neu(){halt();const namen=()=>Array.from({length:wahl.zahl},(_,i)=>(wahl.namen[i]||'').trim()||`Person ${i+1}`);
+/* Vorerst ausgeblendet; die Auswahl und ihre Zuordnung bleiben erhalten. Ein früher gespeicherter Wert wird zurückgesetzt, damit er nicht unsichtbar filtert. */
+const AUS=['Gruppe'];
+function neu(){halt();wahl.filter.gruppe='';const namen=()=>Array.from({length:wahl.zahl},(_,i)=>(wahl.namen[i]||'').trim()||`Person ${i+1}`);
 seite(`${kopf('Spielen')}${S&&!S.ende?'<p>Der Start beendet das laufende Spiel.</p>':''}<fieldset><legend>Zahl der Personen</legend><div class="anzahl">${Array.from({length:MAX},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('')}</div></fieldset>
 <fieldset class="namen"><legend>Namen in Spielreihenfolge</legend>${Array.from({length:MAX},(_,i)=>`<input id="name${i}" aria-label="Name von Person ${i+1}" placeholder="Person ${i+1}" maxlength="12" autocomplete="off" spellcheck="false" value="${esc(wahl.namen[i]||'')}">`).join('')}</fieldset>
 <h2 class="abschnitt">Einstellungen</h2><fieldset><legend>Ziel</legend><div class="wahl zwei"><button data-z="">${karten(ZIEL)}</button><button data-z="1">Endlos-Modus</button></div></fieldset>
@@ -145,7 +149,7 @@ seite(`${kopf('Spielen')}${S&&!S.ende?'<p>Der Start beendet das laufende Spiel.<
 <fieldset><legend>Chips</legend><div class="wahl zwei"><button data-c="1">Ein</button><button data-c="">Aus</button></div></fieldset>
 <fieldset><legend>Genauigkeit</legend><div class="wahl drei">${['Jahr','Monat','Tag'].map(g=>`<button data-g="${g}">${g}</button>`).join('')}</div></fieldset>
 ${STARTWAHL}
-${WAHLEN.map(([t,o],i)=>`<fieldset><legend>${t}</legend><div class="wahl${i===1?' zwei':''}">${o.map(([n],j)=>i===1?`<button class="zeitraum" style="--f:${STAPEL.zeiten[j].farbe}" data-w="${i},${j}">${HAKEN}<span>${esc(n)}</span></button>`:`<button data-w="${i},${j}">${esc(n)}</button>`).join('')}</div></fieldset>`).join('')}
+${WAHLEN.map(([t,o],i)=>AUS.includes(t)?'':`<fieldset><legend>${t}</legend><div class="wahl${i===1?' zwei':''}">${o.map(([n],j)=>i===1?`<button class="zeitraum" style="--f:${STAPEL.zeiten[j].farbe}" data-w="${i},${j}">${HAKEN}<span>${esc(n)}</span></button>`:`<button data-w="${i},${j}">${esc(n)}</button>`).join('')}</div></fieldset>`).join('')}
 <div class="fuss"><p id="hinweis" role="status"></p><button class="voll" id="los">Spiel starten</button></div>`);
 /* Was eine Option bewirkt: Zeiträume einzeln an oder ab, alle anderen ersetzen den Wert. */
 const F=()=>wahl.filter,knoepfe=[...m.querySelectorAll('[data-w]')].map(b=>{const [i,j]=b.dataset.w.split(',').map(Number);return{b,o:WAHLEN[i][1][j][1]}});
@@ -239,7 +243,7 @@ function regeln(ohne){halt();const text=()=>ohne?REGELN:STAPEL.regeln;seite(`${k
 const b=m.querySelectorAll('[data-r]'),zeig=()=>{b.forEach(x=>x.setAttribute('aria-pressed',!!x.dataset.r===ohne));$('.text').innerHTML=text()};b.forEach(x=>x.onclick=()=>{ohne=!!x.dataset.r;zeig()});zeig()}
 const REGELN=`<p>Ziel ist eine eigene Zeitreihe aus ${ZIEL} Karten, die nach Aufnahmejahr richtig geordnet ist.</p>
 <h2>Vorbereitung</h2><p>Bis zu ${MAX} Personen spielen reihum an einem Gerät. Jede Zeitreihe beginnt mit 1 aufgedeckten Karte, die mitzählt.</p>
-<h2>Auswahl der Reden</h2><p>Unter „Spielen“ lassen sich die Reden eingrenzen.</p><ul><li>Historische Reden: bedeutende Anlässe, bekannte Zitate sowie lustige, originelle oder überraschende Äußerungen.</li><li>Radikale Kräfte: Nationalsozialisten, KPD, SED, Lenin und AfD.</li></ul>
+<h2>Auswahl der Reden</h2><p>Unter „Spielen“ lassen sich die Reden eingrenzen.</p><ul><li>Standard: bedeutende Anlässe, bekannte Zitate sowie lustige, originelle oder überraschende Äußerungen.</li><li>Experten: alle Reden.</li>${AUS.includes('Gruppe')?'':'<li>Radikale Kräfte: Nationalsozialisten, KPD, SED, Lenin und AfD.</li>'}</ul>
 <h2>Ein Zug</h2><ol><li>Die Aufnahme anhören.</li><li>Eine Stelle in der Zeitreihe wählen. Die Wahl lässt sich bis zur Auflösung ändern.</li><li>„Auflösung zeigen“ drücken. Eine richtig eingeordnete Karte bleibt in der Zeitreihe, eine falsch eingeordnete kommt aus dem Spiel.</li><li>Das Gerät an die nächste Person weitergeben.</li></ol>
 <p>Eine eingeordnete Karte lässt sich antippen, umdrehen und erneut abspielen.</p>
 <p>Bei gleicher Angabe gelten beide Stellen neben der vorhandenen Karte als richtig.</p>
