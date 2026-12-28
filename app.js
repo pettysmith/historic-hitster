@@ -54,7 +54,7 @@ function startwahl(art){const b=[...m.querySelectorAll('[data-u]')],zeig=()=>{if
 b.forEach(x=>x.onclick=()=>{wahl.umdrehen[art]=!!x.dataset.u;sichern();zeig();if(x.dataset.u)lageFrei().then(zeig)});zeig();return zeig}
 
 function start(){halt();zuletzt='';const j=STAPEL.karten.map(k=>k.jahr),laeuft=S&&!S.ende;
-seite(`<h1 class="name"><i aria-hidden="true"></i><span>Historic Hitster</span></h1><p>${STAPEL.karten.length} Tonaufnahmen von ${Math.min(...j)} bis ${Math.max(...j)}. Jede Aufnahme wird nach ihrem Jahr in eine Zeitreihe gelegt.</p>
+seite(`<h1 class="name"><i aria-hidden="true"></i><span>Historic Hitster</span></h1><p class="einleitung"><span>${STAPEL.karten.length} Tonaufnahmen von ${Math.min(...j)} bis</span> <span>${Math.max(...j)}. Jede Aufnahme wird nach</span> <span>ihrem Jahr in eine Zeitreihe gelegt.</span></p>
 <div class="unten">${laeuft?`<button class="voll mitbild" id="fort">${PLAY}<span>Spiel fortsetzen</span></button>`:''}<button class="mitbild${laeuft?'':' voll'}" id="neu">${PLAY}<span>Spielen</span></button><button class="mitbild" id="pappe">${QR}<span>Mit Karten spielen</span></button></div>
 <ul class="menue">${[['einf',INFO,'Einführung'],['regeln',LISTE,'Spielregeln'],['quellen',ZITAT,'Quellen (verrät Lösungen)'],['drucken',DRUCKER,'Karten drucken']].map(([id,z,t])=>`<li><button id="${id}">${z}<span>${t}</span>${VOR}</button></li>`).join('')}</ul><p class="hinweiszeile">Hobbyprojekt. Keine Verbindung zu Hitster oder Jumbo.</p>`,'',true);
 an('#fort',zug);an('#pappe',()=>{tonFrei();scannen()});an('#neu',neu);an('#einf',()=>einfuehrung());an('#regeln',()=>regeln(!!laeuft));an('#quellen',quellen);an('#drucken',drucken)}
