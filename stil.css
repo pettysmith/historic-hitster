@@ -36,6 +36,7 @@ button:disabled{opacity:.4;cursor:default}
 .menue{list-style:none;padding:0;border:2px solid var(--tinte);border-radius:var(--r);background:var(--gelb);overflow:hidden}.menue li{max-width:none}.menue li+li{border-top:2px solid var(--tinte)}
 .menue button{border:0;border-radius:0;display:flex;align-items:center;gap:12px}.menue button:focus-visible{outline-offset:-5px}.menue svg{width:20px;height:20px;flex:none;fill:currentColor}.menue span{flex:1;min-width:0}.menue .vor{width:14px;height:14px}
 .strahl .unten button:not(.voll){background:var(--gelb)}
+.hinweiszeile{font-size:12px;line-height:16px;white-space:nowrap;opacity:.65}@media(max-width:359px){.hinweiszeile{font-size:11px}}
 /* Einführung */
 .schau{height:240px;flex:none;display:grid;place-items:center;border:2px solid var(--tinte);border-radius:var(--r);background:var(--strahlen);overflow:hidden}.schau>svg{width:264px;height:176px}
 .muster{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,min(88px,26vw));gap:12px}.muster li{position:relative;container-type:inline-size;aspect-ratio:63/88;overflow:hidden;border-radius:var(--r);box-shadow:0 0 0 2px var(--tinte)}
